@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Influncer Dashboard | Tamatos</title>
+  <link rel="shortcut icon" type="image/png" href="./assets/images/logos/fav.jpg" />
+  <link rel="stylesheet" href="./assets/css/styles.min.css" />
+</head>
+
+<body>
+  <!--  Body Wrapper -->
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+    data-sidebar-position="fixed" data-header-position="fixed">
+
+
+    <aside class="left-sidebar" style="top:0px;">
+      <!-- Sidebar scroll-->
+      <div>
+        <div class="brand-logo d-flex align-items-center justify-content-between">
+          <a href="./dashboard.html" class="text-nowrap logo-img">
+            <img src="assets/images/logos/tamatos.png" height="18" style="margin-left:10px;" alt="" />
+          </a>
+          <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+            <i class="ti ti-x fs-6"></i>
+          </div>
+        </div>
+        <!-- Sidebar navigation-->
+        <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+          <ul id="sidebarnav">
+          
+            <li class="sidebar-item" style="margin-top:15px;">
+              <a class="sidebar-link" href="./dashboard.html" aria-expanded="false">
+                <i class="ti ti-atom"></i>
+                <span class="hide-menu">Dashboard</span>
+              </a>
+            </li>
+            <!-- ---------------------------------- -->
+            <!-- Dashboard -->
+            <!-- ---------------------------------- -->
+            <li class="sidebar-item">
+              <a class="sidebar-link justify-content-between"  
+                href="#" aria-expanded="false">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-flex">
+                    <i class="ti ti-aperture"></i>
+                  </span>
+                  <span class="hide-menu">Analytical</span>
+                </div>
+                
+              </a>
+            </li>
+			
+            <li class="sidebar-item">
+              <a class="sidebar-link justify-content-between" href="javascript:void(0)" aria-expanded="false">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-flex">
+                    <i class="ti ti-chart-donut-3"></i>
+                  </span>
+                  <span class="hide-menu">Blog</span>
+                </div>
+                
+              </a>
+            
+            </li>
+         
+            <li class="sidebar-item">
+              <a class="sidebar-link justify-content-between"  
+                href="invoice.html" aria-expanded="false">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-flex">
+                    <i class="ti ti-file-text"></i>
+                  </span>
+                  <span class="hide-menu">Invoice</span>
+                </div>
+                
+              </a>
+            </li>
+ 
+
+          </ul>
+        </nav>
+        <!-- End Sidebar navigation -->
+      </div>
+      <!-- End Sidebar scroll-->
+    </aside>
+
+
+    <!--  Main wrapper -->
+    <div class="body-wrapper">
+      <!--  Header Start -->
+     
+<!--  Header End -->
+      <div class="body-wrapper-inner">
+        <div class="container-fluid" style="padding-top:25px;">
+          <!--  Row 1 -->
+		  
+		  
+          <div class="row">
+            
+			<div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-md-flex align-items-center">
+                    <div>
+                      <h4 class="card-title">Invoice List</h4>
+                     
+                    </div>
+                    <div class="ms-auto mt-3 mt-md-0">
+                      <select class="form-select theme-select border-0" aria-label="Default select example">
+                        <option value="1">March 2025</option>
+                        <option value="2">April 2025</option>
+                        <option value="3">May 2025</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="table-responsive mt-4">
+                    <table class="table mb-0 text-nowrap varient-table align-middle fs-3">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="px-0 text-muted">
+                            Invoice ID
+                          </th>
+                          <th scope="col" class="px-0 text-muted">Name</th>
+                          <th scope="col" class="px-0 text-muted">
+                            Status
+                          </th>
+                          <th scope="col" class="px-0 text-muted text-end">
+                            Amount
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="px-0">
+                            <div class="d-flex align-items-center">
+                            
+                              <div class="ms-0">
+                                <h6 class="mb-0 fw-bolder"> INV-01 </h6>
+                               
+                              </div>
+                            </div>
+                          </td>
+                          <td class="px-0">14 Aguest Campaign</td>
+                          <td class="px-0">
+                            <span class="badge badge bg-danger">Pending</span>
+                          </td>
+                          <td class="px-0 text-dark fw-medium text-end">
+                           1900
+                          </td>
+                        </tr>
+                          <tr>
+                          <td class="px-0">
+                            <div class="d-flex align-items-center">
+                            
+                              <div class="ms-0">
+                                <h6 class="mb-0 fw-bolder"> INV-02 </h6>
+                               
+                              </div>
+                            </div>
+                          </td>
+                          <td class="px-0">Sale Campaign 2025</td>
+                          <td class="px-0">
+                            <span class="badge badge bg-danger">Pending</span>
+                          </td>
+                          <td class="px-0 text-dark fw-medium text-end">
+                           2200
+                          </td>
+                        </tr>
+						
+						
+                      <tr>
+                          <td class="px-0">
+                            <div class="d-flex align-items-center">
+                            
+                              <div class="ms-0">
+                                <h6 class="mb-0 fw-bolder"> INV-03 </h6>
+                               
+                              </div>
+                            </div>
+                          </td>
+                          <td class="px-0">Sale Campaign 2025</td>
+                          <td class="px-0">
+                            <span class="badge badge bg-success">Paid</span>
+                          </td>
+                          <td class="px-0 text-dark fw-medium text-end">
+                           2200
+                          </td>
+                        </tr>
+				
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+
+
+		 </div>
+        
+        </div>
+      </div>
+    </div>
+  
+  
+  </div>
+  <script src="./assets/libs/jquery/dist/jquery.min.js"></script>
+  <script src="./assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/sidebarmenu.js"></script>
+  <script src="./assets/js/app.min.js"></script>
+  <script src="./assets/libs/apexcharts/dist/apexcharts.min.js"></script>
+  <script src="./assets/libs/simplebar/dist/simplebar.js"></script>
+  <script src="./assets/js/dashboard.js"></script>
+  <!-- solar icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>

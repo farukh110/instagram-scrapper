@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Influncer Dashboard | Tamatos</title>
+  <link rel="shortcut icon" type="image/png" href="./assets/images/logos/fav.jpg" />
+  <link rel="stylesheet" href="./assets/css/styles.min.css" />
+</head>
+
+<body>
+  <!--  Body Wrapper -->
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+    data-sidebar-position="fixed" data-header-position="fixed">
+    <!-- Sidebar Start -->
+    <aside class="left-sidebar" style="top:0px;">
+      <!-- Sidebar scroll-->
+      <div>
+        <div class="brand-logo d-flex align-items-center justify-content-between">
+          <a href="./dashboard.html" class="text-nowrap logo-img">
+            <img src="assets/images/logos/tamatos.png" height="18" style="margin-left:10px;" alt="" />
+          </a>
+          <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+            <i class="ti ti-x fs-6"></i>
+          </div>
+        </div>
+        <!-- Sidebar navigation-->
+        <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+          <ul id="sidebarnav">
+            <li class="sidebar-item" style="margin-top:15px;">
+              <a class="sidebar-link" href="./dashboard.html" aria-expanded="false">
+                <i class="ti ti-atom"></i>
+                <span class="hide-menu">Dashboard</span>
+              </a>
+            </li>
+            <!-- ---------------------------------- -->
+            <!-- Dashboard -->
+            <!-- ---------------------------------- -->
+            <li class="sidebar-item">
+              <a class="sidebar-link justify-content-between" href="#" aria-expanded="false">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-flex">
+                    <i class="ti ti-aperture"></i>
+                  </span>
+                  <span class="hide-menu">Analytical</span>
+                </div>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link justify-content-between" href="javascript:void(0)" aria-expanded="false">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-flex">
+                    <i class="ti ti-chart-donut-3"></i>
+                  </span>
+                  <span class="hide-menu">Blog</span>
+                </div>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link justify-content-between" href="invoice.html" aria-expanded="false">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-flex">
+                    <i class="ti ti-file-text"></i>
+                  </span>
+                  <span class="hide-menu">Invoice</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <!-- End Sidebar navigation -->
+      </div>
+      <!-- End Sidebar scroll-->
+    </aside>
+    <!--  Sidebar End -->
+    <!--  Main wrapper -->
+    <div class="body-wrapper">
+      <!--  Header Start -->
+      <header class="app-header" style="top:0px;">
+        <nav class="navbar navbar-expand-lg navbar-light">
+          <ul class="navbar-nav">
+            <li class="nav-item d-block d-xl-none">
+              <a class="nav-link sidebartoggler " id="headerCollapse" href="javascript:void(0)">
+                <i class="ti ti-menu-2"></i>
+              </a>
+            </li>
+          </ul>
+          <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
+            <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
+              <li class="nav-item dropdown">
+                <a class="nav-link " href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <img src="./assets/images/profile/user-7.jpg" alt="" width="38" height="38" class="rounded-circle">
+                </a>
+                <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
+                  <div class="message-body">
+                    <a href="./login.html" class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+      <!--  Header End -->
+      <div class="body-wrapper-inner">
+        <div class="container-fluid" style="padding-top:100px;">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card w-100 mb-0">
+                <div class="card-body">
+                  <h5 class="card-title fw-semibold mb-4">Your Reel Links </h5>
+                  <div class="card">
+                    <div class="card-body ps-4">
+                      <form id="instaForm">
+                        <div class="row">
+                          <div class="col-lg-6">
+                            <input type="text" style="min-height:42px;" class="form-control" id="instaUrl"
+                              placeholder="Instagram Username">
+                          </div>
+                          <div class="col-lg-3">
+                            <button type="submit" class="btn btn-primary">Update</button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                  <!-- Hidden iframe initially -->
+                  <iframe id="instaIframe" frameborder="0"
+                    style="height: 700px; width: 100%; overflow: auto; display: none;" scrolling="yes">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-fluid" style="padding-top:0px;">
+          <!--  Row 1 -->
+          <div class="row">
+            <div class="col-lg-12">
+              <!-- Loader -->
+              <div id="loader" class="text-center my-4" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <!-- Container for repeated cards -->
+              <div class="row" id="reelsContainer"></div>
+            </div>
+            <!-- <div class="col-lg-3">
+              <div class="card overflow-hidden">
+                <div class="card-body pb-0">
+                  <div class="d-flex align-items-start">
+                    <div>
+                      <h4 class="card-title">Insight Stats</h4>
+                    </div>
+                  </div>
+                  <div class="mt-4 pb-3 d-flex align-items-center">
+                    <span class="btn btn-primary rounded-circle round-48 hstack justify-content-center">
+                      <i class="ti ti-eye fs-6"></i>
+                    </span>
+                    <div class="ms-3">
+                      <h5 class="mb-0 fw-bolder fs-4"> Views</h5>
+                    </div>
+                    <div class="ms-auto">
+                      <span class="badge bg-secondary-subtle text-muted" id="total_views">0</span>
+                    </div>
+                  </div>
+                  <div class="py-3 d-flex align-items-center">
+                    <span class="btn btn-warning rounded-circle round-48 hstack justify-content-center">
+                      <i class="ti ti-share  fs-6"></i>
+                    </span>
+                    <div class="ms-3">
+                      <h5 class="mb-0 fw-bolder fs-4">Likes </h5>
+                    </div>
+                    <div class="ms-auto">
+                      <span class="badge bg-secondary-subtle text-muted" id="total_likes">0</span>
+                    </div>
+                  </div>
+                  <div class="py-3 d-flex align-items-center">
+                    <span class="btn btn-success rounded-circle round-48 hstack justify-content-center">
+                      <i class="ti ti-message-dots fs-6"></i>
+                    </span>
+                    <div class="ms-3">
+                      <h5 class="mb-0 fw-bolder fs-4"> Comments</h5>
+                    </div>
+                    <div class="ms-auto">
+                      <span class="badge bg-secondary-subtle text-muted" id="total_comments">0</span>
+                    </div>
+                  </div>
+                  <div class="pt-3 mb-7 d-flex align-items-center">
+                    <span class="btn btn-secondary rounded-circle round-48 hstack justify-content-center">
+                      <i class="ti ti-wallet   fs-6"></i>
+                    </span>
+                    <div class="ms-3">
+                      <h5 class="mb-0 fw-bolder fs-4">Revenue</h5>
+                    </div>
+                    <div class="ms-auto">
+                      <span class="badge text-dark"> <strong id="total_views_likes_comments">0</strong>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="./assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/sidebarmenu.js"></script>
+    <script src="./assets/js/app.min.js"></script>
+    <script src="./assets/libs/simplebar/dist/simplebar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        $("#instaForm").on("submit", function (e) {
+          e.preventDefault();
+
+          const username = $("#instaUrl").val().trim();
+          if (!username) {
+            alert("Please enter a username");
+            return;
+          }
+
+          // Show loader
+          $("#reelsContainer").html(`
+            <div id="loader" class="text-center my-4">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+          `);
+
+          $.ajax({
+            url: "https://apifyclient-production.up.railway.app/api/instagram/fetch-reels",
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+              username: username,
+              resultsLimit: 10
+            }),
+            success: function (response) {
+              const container = $("#reelsContainer");
+              container.empty();
+
+              if (response && response.length > 0) {
+                let totalViews = 0;
+                let totalLikes = 0;
+                let totalComments = 0;
+
+                response.forEach(function (reel) {
+                  totalViews += reel.views || 0;
+                  totalLikes += reel.likes || 0;
+                  totalComments += reel.commentsCount || 0;
+
+                  let caption = reel.caption || "No caption";
+                  if (caption.length > 80) {
+                    caption = caption.substring(0, 80) + "..";
+                  }
+
+                  const reelRevenue = (reel.likes || 0) + (reel.views || 0) + (reel.commentsCount || 0);
+
+                  const cardHtml = `
+                    <div class="col-md-12 mb-3">
+                      <div class="card w-100">
+                        <div class="card-body">
+                          <div class="row">
+                            <div class="col-md-4">
+                              ${reel.videoUrl
+                      ? `<div>
+                                    <iframe src="${reel.videoUrl}" frameborder="0" style="width:100%;height:250px;" allowfullscreen></iframe>
+                                   </div>`
+                      : ""
+                    }
+                            </div>
+    
+                            <div class="col-md-8">
+                              <h2>${caption}</h2>
+
+                              <hr/>
+
+                              <h4 class="mb-4"> Insight Stats </h4>
+
+                              <div class="row">
+    
+                                <div class="col-md-3">
+                                  <div class="align-items-center text-center">
+                                    <span class="btn btn-warning rounded-circle round-48 justify-content-center">
+                                      <i class="ti ti-share fs-6"></i>
+                                    </span>
+                                    <br/>
+                                    <div>
+                                      <h5 class="mt-2 fw-bolder fs-4">${reel.likes || 0} Likes</h5>
+                                    </div>
+                                  </div>
+                                </div>
+    
+                                <div class="col-md-3">
+                                  <div class="align-items-center text-center">
+                                    <span class="btn btn-primary rounded-circle round-48 justify-content-center">
+                                      <i class="ti ti-eye fs-6"></i>
+                                    </span>
+                                    <br/>
+                                    <div>
+                                      <h5 class="mt-2 fw-bolder fs-4">${reel.views || 0} Views</h5>
+                                    </div>
+                                  </div>
+                                </div>
+    
+                                <div class="col-md-3">
+                                  <div class="align-items-center text-center">
+                                    <span class="btn btn-success rounded-circle round-48 justify-content-center">
+                                      <i class="ti ti-message-dots fs-6"></i>
+                                    </span>
+                                    <br/>
+                                    <div>
+                                      <h5 class="mt-2 fw-bolder fs-4">${reel.commentsCount || 0} Comments</h5>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                  <div class="align-items-center text-center">
+                                    <span class="btn btn-secondary rounded-circle round-48 justify-content-center">
+                                      <i class="ti ti-wallet fs-6"></i>
+                                    </span>
+                                    <br/>
+                                    <div>
+                                      <h5 class="mt-2 fw-bolder fs-4">${reelRevenue.toLocaleString()} Revenue</h5>
+                                    </div>
+                                  </div>
+                                </div>
+    
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+
+                  container.append(cardHtml);
+                });
+
+                // Update stats
+                $("#total_views").text(totalViews.toLocaleString());
+                $("#total_likes").text(totalLikes.toLocaleString());
+                $("#total_comments").text(totalComments.toLocaleString());
+
+                const revenue = totalViews + totalLikes + totalComments;
+                $("#total_views_likes_comments").text(`${revenue.toLocaleString()} /=`);
+              } else {
+                container.append("<p>No reels found for this user.</p>");
+              }
+            },
+            error: function (xhr, status, error) {
+              $("#reelsContainer").html("<p class='text-danger'>Failed to fetch reels.</p>");
+              console.error("API Error:", error);
+            }
+          });
+        });
+      });
+    </script>
+
+</body>
+
+</html>
